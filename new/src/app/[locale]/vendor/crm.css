@@ -1,0 +1,136 @@
+/* Vendor cabinet only. Dark theme re-tints the palette the cabinet is built from. */
+
+/* globals.css sets "font: inherit" on controls outside any layer, which beats the text utilities. */
+.crm-ui :is(button, input, select, textarea) {
+  font: revert-layer;
+}
+
+@media (max-width: 767px) {
+  /* Smaller text in a field makes an iPhone zoom the page in. */
+  .crm-ui :is(input, select, textarea) {
+    font-size: 16px;
+  }
+}
+.crm-blocked {
+  background: repeating-linear-gradient(45deg, #f7f3ee, #f7f3ee 6px, #efe7de 6px, #efe7de 12px);
+}
+
+/* Long names must not push a grid cell wider than the phone. */
+.crm-ui .grid > * {
+  min-width: 0;
+}
+
+.crm-bar-was i {
+  background: #cfc3b5;
+}
+
+.crm-dark {
+  --crm-card: #1e1917;
+  --crm-card-2: #251f1c;
+  --crm-line: #3d3430;
+  --crm-text: #f3ede6;
+  --crm-mute: #a99f97;
+  --crm-gold: #d4b07a;
+  color: var(--crm-text);
+  color-scheme: dark;
+}
+
+.crm-dark,
+.crm-dark [class~="bg-[#f7f1ea]"],
+.crm-dark [class~="bg-[#f7f1ea]/70"],
+.crm-dark [class~="bg-[#fbf8f4]"] {
+  background-color: #141110;
+}
+
+.crm-dark [class~="bg-white"],
+.crm-dark [class~="bg-white/60"],
+.crm-dark [class~="bg-[#fffdfb]"],
+.crm-dark [class~="bg-[#fffdfb]/92"],
+.crm-dark [class~="bg-[#fffdfb]/95"] {
+  background-color: var(--crm-card);
+}
+
+.crm-dark [class~="bg-[#faf7f3]"],
+.crm-dark [class~="bg-[#f3ece3]"],
+.crm-dark [class~="bg-[#f3ebe3]"],
+.crm-dark [class~="bg-[#eadfd2]"],
+.crm-dark [class~="bg-[#ebe4dc]"],
+.crm-dark [class~="bg-[#f4eee6]/70"],
+.crm-dark [class~="bg-[#f4eee6]"],
+.crm-dark [class~="bg-brand-soft"],
+.crm-dark [class~="bg-[#fff8f0]"],
+.crm-dark [class~="hover:bg-[#faf7f3]"]:hover,
+.crm-dark [class~="hover:bg-[#f3ebe3]"]:hover,
+.crm-dark [class~="hover:bg-[#f7f1ea]"]:hover,
+.crm-dark [class~="hover:bg-white"]:hover {
+  background-color: var(--crm-card-2);
+}
+
+.crm-dark [class~="bg-[#1c1614]"] {
+  background-color: #f3ede6;
+  color: #141110;
+}
+
+.crm-dark [class~="bg-[#1c1614]"] * {
+  color: inherit;
+}
+
+.crm-dark [class~="text-ink"],
+.crm-dark [class~="hover:text-ink"]:hover {
+  color: var(--crm-text);
+}
+
+.crm-dark [class~="text-ink-soft"],
+.crm-dark [class~="text-ink-soft/55"],
+.crm-dark [class~="text-ink-soft/70"],
+.crm-dark [class~="text-ink-soft/80"],
+.crm-dark [class~="text-stone-500"] {
+  color: var(--crm-mute);
+}
+
+.crm-dark [class~="text-[#8c6a38]"],
+.crm-dark [class~="text-[#a08155]"],
+.crm-dark [class~="text-amber-800"] {
+  color: var(--crm-gold);
+}
+
+.crm-dark [class~="ring-[#e7ddd2]"],
+.crm-dark [class~="ring-[#eadfd2]"],
+.crm-dark [class~="ring-[#c9b48f]"] {
+  --tw-ring-color: var(--crm-line);
+}
+
+.crm-dark [class*="border-[#e"],
+.crm-dark [class*="border-[#f0"],
+.crm-dark [class*="border-[#dccfbf]"] {
+  border-color: var(--crm-line);
+}
+
+.crm-dark input:not([type="checkbox"]),
+.crm-dark select,
+.crm-dark textarea {
+  background-color: var(--crm-card-2);
+  color: var(--crm-text);
+}
+
+/* Status tints */
+.crm-dark [class~="bg-amber-50"] { background-color: #35270f; color: #f0c98a; --tw-ring-color: #5a4420; }
+.crm-dark [class~="bg-sky-50"] { background-color: #132a3a; color: #9fd0f0; --tw-ring-color: #26495f; }
+.crm-dark [class~="bg-violet-50"] { background-color: #261f3d; color: #c9b9f5; --tw-ring-color: #443a66; }
+.crm-dark [class~="bg-emerald-50"] { background-color: #163324; color: #8fd3ae; --tw-ring-color: #2c5240; }
+.crm-dark [class~="bg-rose-50"],
+.crm-dark [class~="bg-red-50"] { background-color: #3a1b1b; color: #f0958e; --tw-ring-color: #5e2f2d; }
+.crm-dark [class~="bg-stone-100"] { background-color: #2e2724; color: var(--crm-mute); --tw-ring-color: var(--crm-line); }
+.crm-dark [class~="text-emerald-700"] { color: #8fd3ae; }
+.crm-dark [class~="text-rose-700"] { color: #f0958e; }
+
+/* Calendar */
+.crm-dark [class~="bg-[#e8f6ee]"] { background-color: #163324; }
+.crm-dark [class~="text-[#1f5e40]"] { color: #8fd3ae; }
+.crm-dark [class~="text-[#2f62c8]"] { color: #9dbcf5; }
+.crm-dark [class~="border-[#bfe3ce]"] { border-color: #2c5240; border-left-color: #2e9e6a; }
+.crm-dark [class~="border-[#cfddf6]"] { border-color: #2c3f66; border-left-color: #5b8def; }
+.crm-dark .crm-blocked {
+  background: repeating-linear-gradient(45deg, #1e1917, #1e1917 6px, #2a2320 6px, #2a2320 12px);
+}
+.crm-dark .crm-bar-was i { background: #6b5f57; }

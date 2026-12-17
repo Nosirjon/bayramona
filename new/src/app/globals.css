@@ -1,0 +1,210 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-brand: #b08a4a;
+  --color-brand-dark: #8c6a38;
+  --color-brand-soft: #f6efe4;
+  --color-ink: #1c1614;
+  --color-ink-soft: #6e6560;
+  --color-paper: #f7f3ee;
+  --color-paper-2: #eee6dc;
+  --color-gold: #b08a4a;
+  --color-champagne: #f1e4d2;
+  --color-line: #e7ddd2;
+  --font-sans: var(--font-manrope);
+  --font-display: var(--font-playfair);
+  --background-image-brand-grad: linear-gradient(135deg, #d4b07a 0%, #b08a4a 48%, #8c6a38 100%);
+  --background-image-gold-grad: linear-gradient(90deg, #e8c9a0, #b08a4a, #8c6a38);
+  --background-image-surface: linear-gradient(180deg, #ffffff 0%, #fbf6ef 100%);
+  --shadow-glow: 0 18px 40px -22px rgb(140 106 56 / 0.4);
+  /* Type scale (UI UX Pro Max): 12 / 14 / 16 / 18 / 20 / 24 / 30 / 36 / 48 / 60 */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+  --text-5xl: 3rem;
+  --text-6xl: 3.75rem;
+  --text-7xl: 4.5rem;
+}
+
+html {
+  color-scheme: light;
+  overflow-x: hidden;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(min(1100px, 70vw) 560px at 6% -8%, rgb(209 176 122 / 0.22), transparent 55%),
+    radial-gradient(min(900px, 55vw) 480px at 100% 0%, rgb(241 228 210 / 0.55), transparent 52%),
+    radial-gradient(min(720px, 45vw) 420px at 92% 100%, rgb(176 138 74 / 0.12), transparent 55%),
+    radial-gradient(min(640px, 40vw) 360px at 0% 100%, rgb(232 210 184 / 0.35), transparent 48%);
+  background-attachment: fixed;
+  color: var(--color-ink);
+  font-family: var(--font-sans), sans-serif;
+  font-size: var(--text-base);
+  line-height: 1.6;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--color-brand) 28%, white);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand);
+  outline-offset: 3px;
+}
+
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+  outline: none;
+}
+
+/* Keep form controls at ≥16px to avoid iOS input zoom */
+input,
+textarea,
+select,
+button {
+  font: inherit;
+}
+
+.pb-safe {
+  padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
+}
+
+.chip-on {
+  background-image: var(--background-image-brand-grad);
+  color: white;
+  box-shadow: 0 10px 22px -12px rgb(140 106 56 / 0.5);
+}
+
+.text-grad {
+  background-image: linear-gradient(120deg, #1c1614 10%, #8c6a38 48%, #d4b07a 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.rule-grad {
+  background-image: var(--background-image-gold-grad);
+}
+
+/* Only the ampersand (U+0026): Playfair's swash "&" is too ornate between two names,
+   so headings borrow the classic one from Cormorant Garamond (a 1-glyph subset, 1 KB). */
+@font-face {
+  font-family: "Bayramona Ampersand";
+  src: url("/fonts/ampersand.woff2") format("woff2");
+  font-weight: 400 700;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+26;
+}
+
+.font-display {
+  font-family: "Bayramona Ampersand", var(--font-display), serif;
+  letter-spacing: -0.02em;
+}
+
+/* Invitation themes: fonts are chosen per template through CSS variables. */
+.inv-display {
+  font-family: "Bayramona Ampersand", var(--inv-font-display);
+}
+
+.inv-script {
+  font-family: var(--inv-font-script);
+}
+
+/* Die-cut "pebble": an organic asymmetric radius, the 2026 answer to the arch. */
+.inv-pebble {
+  border-radius: 58% 42% 56% 44% / 48% 54% 46% 52%;
+}
+
+.inv-body {
+  font-family: var(--inv-font-body);
+}
+
+.text-eyebrow {
+  font-size: var(--text-xs);
+  line-height: 1.4;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+/* Envelope already opened in this tab: hide it before React hydrates (set by the opener's inline script). */
+html[data-inv-opened] .inv-opener {
+  display: none;
+}
+
+/* "Bloom" invitation: petals fall slowly, sparkles twinkle, the script names shimmer. */
+@keyframes inv-petal-fall {
+  0% { transform: translate3d(0, -10%, 0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.85; }
+  50% { transform: translate3d(28px, 55vh, 0) rotate(160deg); }
+  100% { transform: translate3d(-18px, 110vh, 0) rotate(340deg); opacity: 0; }
+}
+
+@keyframes inv-twinkle {
+  0%, 100% { opacity: 0.25; transform: scale(0.8); }
+  50% { opacity: 0.95; transform: scale(1.15); }
+}
+
+@keyframes inv-shimmer {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.inv-petal {
+  animation: inv-petal-fall 14s linear infinite;
+  opacity: 0;
+  will-change: transform;
+}
+
+.inv-twinkle {
+  animation: inv-twinkle 3.6s ease-in-out infinite;
+}
+
+.inv-shimmer {
+  background-image: linear-gradient(100deg, var(--inv-accent) 20%, #f6d9c8 40%, var(--inv-accent) 60%);
+  background-size: 200% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: inv-shimmer 6s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inv-petal, .inv-twinkle, .inv-shimmer { animation: none; }
+  .inv-petal { opacity: 0.5; top: 12%; }
+}
+
+/* New Year main screen */
+@keyframes festive-swing {
+  from { transform: rotate(-2.2deg); }
+  to { transform: rotate(2.2deg); }
+}
+
+@keyframes festive-dust {
+  0%, 100% { opacity: 0.15; }
+  50% { opacity: 0.9; }
+}
+
+@keyframes festive-star {
+  0%, 70%, 100% { opacity: 0; transform: scale(0.4) rotate(0deg); }
+  85% { opacity: 1; transform: scale(1) rotate(20deg); }
+}
+
+.festive-toy { transform-origin: 50% 0; animation: festive-swing 6s ease-in-out infinite alternate; }
+.festive-dust { animation: festive-dust 4.2s ease-in-out infinite; }
+.festive-star { opacity: 0; animation: festive-star 7s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .festive-toy, .festive-dust, .festive-star { animation: none; }
+}

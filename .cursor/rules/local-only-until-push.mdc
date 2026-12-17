@@ -1,0 +1,13 @@
+---
+description: Do not push or deploy until the user explicitly says push
+alwaysApply: true
+---
+
+# Local-only until push
+
+Until the user explicitly says **пуш** / **push**, work only on the local machine.
+
+- Change local files only. Do not `git push`, do not deploy, do not SSH to production to apply code.
+- Do not run `bayramona-deploy` or otherwise update the live site.
+- Git commit only if the user asks for a commit. A commit is still local; it is not a push.
+- When the user says **пуш** / **push**, then push and deploy as that request implies.

@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "lib": ["ES2022", "DOM", "DOM.Iterable"],
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "jsx": "react-jsx",
+    "strict": true,
+    "noEmit": true,
+    "skipLibCheck": true,
+    "types": ["node", "vite/client"],
+    "paths": {
+      "@/shared/api/client": ["./src/overrides/client.ts"],
+      "@/shared/i18n/dictionaries": ["./src/overrides/dictionaries.ts"],
+      "@/modules/vendor-crm/lead-link": ["./src/overrides/lead-link.tsx"],
+      "@/*": ["../new/src/*"],
+      "next/link": ["./src/next/link.tsx"],
+      "next/image": ["./src/next/image.tsx"],
+      "next/navigation": ["./src/next/navigation.ts"],
+      "react": ["./node_modules/@types/react"],
+      "react/*": ["./node_modules/@types/react/*"],
+      "lucide-react": ["../new/node_modules/lucide-react"]
+    }
+  },
+  "include": ["src", "vite.config.ts", "capacitor.config.ts"]
+}

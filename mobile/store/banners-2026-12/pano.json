@@ -1,0 +1,7 @@
+{
+  "folder": "Новые скриншоты",
+  "names": ["1-calendar", "2-board", "3-order", "4-analytics", "5-services"],
+  "tilt": [-3, 3, -3, 3, -3],
+  "ru": ["Все праздники<br>в <b>одном календаре</b>", "Каждый заказ<br><b>под контролем</b>", "Всё о празднике<br><b>на одном экране</b>", "Видно, сколько<br><b>вы заработали</b>", "Ваши услуги<br><b>видят клиенты</b>"],
+  "en": ["Every event<br>in <b>one calendar</b>", "Every order<br><b>under control</b>", "All the details<br><b>on one screen</b>", "See how much<br><b>you earn</b>", "Your services,<br><b>seen by clients</b>"]
+}

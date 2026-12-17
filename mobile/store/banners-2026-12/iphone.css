@@ -1,0 +1,12 @@
+.ip{position:absolute;width:471px;height:987px;transform-origin:0 0}
+.ip .btn{position:absolute;width:5px;border-radius:3px;background:linear-gradient(90deg,#8f9196,#e9eaec)}
+.ip .btn.r{right:-3px;transform:scaleX(-1)}.ip .btn.f{left:-3px}
+.ip .body{position:absolute;inset:0;border-radius:78px;background:linear-gradient(115deg,#fdfdfe 0,#b4b6bb 12%,#f1f2f3 30%,#c6c8cc 52%,#f7f7f8 72%,#9b9da3 90%,#e6e7e9 100%);box-shadow:inset 0 0 0 1px rgba(90,92,98,.75),inset 0 0 3px 2px rgba(255,255,255,.85),0 42px 80px rgba(58,36,10,.5),0 8px 22px rgba(58,36,10,.32)}
+.ip .glass{position:absolute;inset:5.5px;border-radius:72.5px;background:#050506;box-shadow:0 0 0 1px rgba(40,40,44,.9)}
+.ip .scr{position:absolute;left:15.5px;top:15.5px;width:440px;height:956px;border-radius:63px;overflow:hidden;background:#fffdf9}
+.ip .scr img{display:block;width:440px;height:956px}
+.ip .isl{position:absolute;left:157.5px;top:14px;width:125px;height:37px;border-radius:19px;background:#000}
+.ip .isl:after{content:"";position:absolute;right:11px;top:11px;width:15px;height:15px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#2b3a63 0,#0c1122 45%,#020204 75%)}
+.ip .tm{position:absolute;left:0;top:21px;width:157px;text-align:center;font-size:18px;line-height:24px;font-weight:700;color:#0a0a0a;letter-spacing:0}
+.ip .st{position:absolute;left:318px;top:26px}
+.ip .hm{position:absolute;left:148px;bottom:8px;width:144px;height:5px;border-radius:3px;background:#0a0a0a}

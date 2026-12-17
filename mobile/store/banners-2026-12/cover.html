@@ -1,0 +1,15 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+/*FACES*/
+*{box-sizing:border-box;margin:0}
+body{width:1024px;height:500px;overflow:hidden;position:relative;font-family:M,sans-serif;color:#1c1512}
+.bg{position:absolute;inset:0;background:url(cover.png) right 45%/cover}
+.veil{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,251,244,.95) 0,rgba(255,250,242,.9) 36%,rgba(255,248,238,.5) 54%,rgba(255,248,238,0) 70%)}
+.text{position:absolute;left:60px;top:0;height:500px;display:flex;flex-direction:column;justify-content:center}
+.logo{width:300px;display:block;margin-bottom:34px}
+h1{font-size:46px;line-height:1.14;font-weight:800;letter-spacing:-.02em}
+p{margin-top:18px;font-size:24px;font-weight:600;color:#6d4c1c}
+/*IPHONE*/
+.hold{position:absolute;left:596px;top:34px;width:283px;height:592px;transform:rotate(3deg)}.hold .ip{transform:scale(.6)}
+</style></head><body><div class="bg"></div><div class="veil"></div>
+<div class="text"><img class="logo" src="logo.svg"><h1>{{title}}</h1><p>{{sub}}</p></div>
+<div class="hold"><div class="ip">{{phone}}</div></div></body></html>

@@ -1,0 +1,155 @@
+import type {
+  Category,
+  EventType,
+  Invitation,
+  Review,
+  Service,
+  Vendor,
+} from "@/domain/types";
+import { uzNames } from "@/shared/i18n/uzbek";
+
+const img = {
+  venue: "https://images.unsplash.com/photo-1519167758481-83f550bb49b3?auto=format&fit=crop&w=1600&q=80",
+  venue2: "https://images.unsplash.com/photo-1464366400600-7168b8af9bc3?auto=format&fit=crop&w=1600&q=80",
+  photo: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1600&q=80",
+  photo2: "https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1600&q=80",
+  video: "https://images.unsplash.com/photo-1492684223066-81342ee5ff30?auto=format&fit=crop&w=1600&q=80",
+  host: "https://images.unsplash.com/photo-1511578314322-379afb476865?auto=format&fit=crop&w=1600&q=80",
+  flowers: "https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=1600&q=80",
+  cake: "https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?auto=format&fit=crop&w=1600&q=80",
+  catering: "https://images.unsplash.com/photo-1555244162-803834f70033?auto=format&fit=crop&w=1600&q=80",
+  table: "https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1600&q=80",
+  dress: "https://images.unsplash.com/photo-1594552072238-b8a33785b261?auto=format&fit=crop&w=1600&q=80",
+  car: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1600&q=80",
+  dj: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?auto=format&fit=crop&w=1600&q=80",
+  decor: "https://images.unsplash.com/photo-1478146896981-b80fe463b330?auto=format&fit=crop&w=1600&q=80",
+  beauty: "https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&w=1600&q=80",
+  dance: "https://images.unsplash.com/photo-1508700929628-666bc8bd84ea?auto=format&fit=crop&w=1600&q=80",
+  jewelry: "https://images.unsplash.com/photo-1515562141207-7a88fb7ce338?auto=format&fit=crop&w=1600&q=80",
+};
+
+export const cities = ["Ташкент", "Самарканд", "Бухара", "Наманган"] as const;
+
+export const categories: Category[] = uzNames<Category[]>([
+  { id: "c28", slug: "organizatory-meropriyatiy", name: { ru: "Организаторы", uz: "Tashkilotchilar", en: "Event organizers" }, description: { ru: "Полное сопровождение свадьбы", uz: "To‘yni to‘liq tashkil etish", en: "Full wedding production" }, icon: "ClipboardList", sortOrder: 1 },
+  { id: "c8", slug: "veduschiy", name: { ru: "Ведущий", uz: "Boshlovchi", en: "Host / MC" }, description: { ru: "Сценарий и атмосфера зала", uz: "Zal atmosferasi", en: "Hall atmosphere and script" }, icon: "Mic", sortOrder: 2 },
+  { id: "c10", slug: "artisty-i-pevtsy", name: { ru: "Артисты и певцы", uz: "San’atkorlar", en: "Artists & singers" }, description: { ru: "Живой вокал для свадьбы", uz: "Jonli vokal", en: "Live vocals" }, icon: "Music", sortOrder: 3 },
+  { id: "c2", slug: "fotograf", name: { ru: "Фотограф", uz: "Fotosuratchi", en: "Photographer" }, description: { ru: "Репортаж и семейные портреты", uz: "Reportaj va portret", en: "Reportage and portraits" }, icon: "Camera", sortOrder: 4 },
+  { id: "c7", slug: "videograf", name: { ru: "Видеограф", uz: "Videograf", en: "Videographer" }, description: { ru: "Фильм о дне события", uz: "Tadbir filmi", en: "Event film" }, icon: "Video", sortOrder: 5 },
+  { id: "c1", slug: "restorany-i-ploschadki", name: { ru: "Рестораны и площадки", uz: "Restoranlar va joylar", en: "Restaurants & venues" }, description: { ru: "Банкетные залы", uz: "Banket zallari", en: "Banquet halls" }, icon: "Building2", sortOrder: 6 },
+  { id: "c4", slug: "keytering", name: { ru: "Кейтеринг", uz: "Keytering", en: "Catering" }, description: { ru: "Кухня и сервис", uz: "Oshxona va servis", en: "Kitchen and service" }, icon: "Utensils", sortOrder: 7 },
+  { id: "c24", slug: "tsvety-i-floristika", name: { ru: "Цветы и флористика", uz: "Gullar", en: "Flowers" }, description: { ru: "Букет невесты и оформление", uz: "Kelin guli", en: "Bridal bouquet" }, icon: "Flower2", sortOrder: 8 },
+  { id: "c27", slug: "dekor-i-oformlenie", name: { ru: "Декор", uz: "Dekor", en: "Decor" }, description: { ru: "Президиум, фотозона, свет", uz: "Prezidium va fotozona", en: "Backdrop and lights" }, icon: "Sparkles", sortOrder: 9 },
+  { id: "c17", slug: "svadebnye-platya", name: { ru: "Свадебные платья", uz: "Kelin liboslari", en: "Wedding dresses" }, description: { ru: "Салон и прокат", uz: "Salon va ijara", en: "Salon and rental" }, icon: "Gem", sortOrder: 10 },
+  { id: "c18", slug: "svadebnyy-kostyum", name: { ru: "Костюм жениха", uz: "Kuyov kostyumi", en: "Groom suit" }, description: { ru: "Пошив и подгонка", uz: "Tikish", en: "Tailoring" }, icon: "Shirt", sortOrder: 11 },
+  { id: "c23", slug: "salon-krasoty", name: { ru: "Салон красоты", uz: "Go‘zallik saloni", en: "Beauty salon" }, description: { ru: "Образ невесты", uz: "Kelin obrazi", en: "Bridal look" }, icon: "Sparkle", sortOrder: 12 },
+  { id: "c14", slug: "torty-i-deserty", name: { ru: "Торты и десерты", uz: "Tortlar", en: "Cakes" }, description: { ru: "Свадебный торт", uz: "To‘y torti", en: "Wedding cake" }, icon: "CakeSlice", sortOrder: 16 },
+  { id: "c11", slug: "avtomobili-i-transfer", name: { ru: "Авто и трансфер", uz: "Avtomobillar", en: "Cars & transfer" }, description: { ru: "Кортеж", uz: "Kortej", en: "Cortège" }, icon: "Car", sortOrder: 17 },
+  { id: "c15", slug: "dj", name: { ru: "DJ", uz: "DJ", en: "DJ" }, description: { ru: "Танцпол и плейлист", uz: "Raqs maydoni", en: "Dance floor" }, icon: "Disc3", sortOrder: 18 },
+  { id: "c32", slug: "priglasheniya-i-poligrafiya", name: { ru: "Полиграфия", uz: "Poligrafiya", en: "Print" }, description: { ru: "Карточки и меню", uz: "Kartochkalar", en: "Stationery" }, icon: "Mail", sortOrder: 20 },
+]);
+
+export const eventTypes: EventType[] = uzNames<EventType[]>([
+  { id: "wedding", slug: "wedding", name: { ru: "Свадьба", uz: "To‘y", en: "Wedding" }, description: { ru: "Никох, банкет, келин салом", uz: "Nikoh, banket, kelin salom", en: "Nikoh, banquet, kelin salom" }, icon: "Heart" },
+  { id: "kelin-salom", slug: "kelin-salom", name: { ru: "Келин салом", uz: "Kelin salom", en: "Kelin salom" }, description: { ru: "Церемония знакомства семей", uz: "Oilalar tanishuvi", en: "Family introduction ceremony" }, icon: "Sparkles" },
+  { id: "birthday", slug: "birthday", name: { ru: "День рождения", uz: "Tug‘ilgan kun", en: "Birthday" }, description: { ru: "Семейный праздник", uz: "Oilaviy bayram", en: "Family celebration" }, icon: "Cake" },
+  { id: "corporate", slug: "corporate", name: { ru: "Корпоратив", uz: "Korporativ", en: "Corporate" }, description: { ru: "Деловое событие", uz: "Ish tadbiri", en: "Business event" }, icon: "Briefcase" },
+]);
+
+export const vendors: Vendor[] = uzNames<Vendor[]>([
+  { id: "v1", slug: "royal-rose", name: "Royal Rose Hall", description: { ru: "Банкетный зал в центре Ташкента на 80–350 гостей.", uz: "Toshkent markazida 80–350 mehmonlik zal.", en: "Banquet hall in central Tashkent for 80–350 guests." }, phone: "+998 71 200 11 11", email: "hall@royalrose.uz", instagram: "royalrose.hall", telegram: "royalrose_hall", city: "Ташкент", rating: 4.9, reviewsCount: 128, coverImage: img.venue, categoryIds: ["c1"], isActive: true },
+  { id: "v2", slug: "osiyo-grand", name: "Osiyo Grand", description: { ru: "Площадка для свадеб, юбилеев и корпоративов.", uz: "To‘y va korporativlar uchun joy.", en: "Venue for weddings and corporate events." }, phone: "+998 71 241 07 68", email: "vendor@bayramona.uz", instagram: "osiyo.grand", city: "Ташкент", rating: 4.7, reviewsCount: 86, coverImage: img.venue2, categoryIds: ["c1", "c4"], isActive: true },
+  { id: "v3", slug: "nilufar-photo", name: "Nilufar Studio", description: { ru: "Свадебная фотография в мягком естественном свете.", uz: "Yumshoq yorug‘likda to‘y fotosi.", en: "Wedding photography in soft natural light." }, phone: "+998 90 111 22 33", email: "hello@nilufar.uz", instagram: "nilufar.studio", telegram: "nilufar_photo", city: "Ташкент", rating: 5, reviewsCount: 64, coverImage: img.photo, categoryIds: ["c2"], isActive: true },
+  { id: "v4", slug: "sadriddin-film", name: "Sadriddin Film", description: { ru: "Свадебное видео в кинематографичном стиле.", uz: "Kinematografik to‘y videosi.", en: "Cinematic wedding films." }, phone: "+998 93 444 55 66", email: "film@sadriddin.uz", instagram: "sadriddin.film", city: "Самарканд", rating: 4.8, reviewsCount: 41, coverImage: img.video, categoryIds: ["c7"], isActive: true },
+  { id: "v5", slug: "aziz-mc", name: "Aziz Host", description: { ru: "Ведущий с уважением к традициям и живым залом.", uz: "An’analarni hurmat qiladigan boshlovchi.", en: "Host who honours tradition and keeps the hall alive." }, phone: "+998 97 700 80 90", email: "aziz@host.uz", telegram: "aziz_host", city: "Ташкент", rating: 4.9, reviewsCount: 112, coverImage: img.host, categoryIds: ["c8"], isActive: true },
+  { id: "v6", slug: "guliston", name: "Guliston Florals", description: { ru: "Букеты, арки и президиум из сезонных цветов.", uz: "Mavsumiy gullardan buket va arka.", en: "Seasonal bouquets, arches and head table." }, phone: "+998 95 200 30 40", email: "flow@guliston.uz", instagram: "guliston.florals", telegram: "guliston_flowers", city: "Ташкент", rating: 4.6, reviewsCount: 53, coverImage: img.flowers, categoryIds: ["c24", "c27"], isActive: true },
+  { id: "v7", slug: "navruz-show", name: "Navro‘z Show", description: { ru: "DJ, танцевальные группы и бармен-шоу.", uz: "DJ, raqs guruhi va barmen shou.", en: "DJ, dance troupes and bartender show." }, phone: "+998 99 123 45 67", email: "show@navruz.uz", instagram: "navruz.show", telegram: "navruz_show", city: "Ташкент", rating: 4.7, reviewsCount: 77, coverImage: img.dj, categoryIds: ["c15", "c10"], isActive: true },
+  { id: "v8", slug: "atelier-laylo", name: "Atelier Laylo", description: { ru: "Платья невесты и костюмы жениха.", uz: "Kelin libosi va kuyov kostyumi.", en: "Bridal gowns and groom tailoring." }, phone: "+998 91 888 77 66", email: "atelier@laylo.uz", instagram: "atelier.laylo", city: "Бухара", rating: 4.8, reviewsCount: 39, coverImage: img.dress, categoryIds: ["c17", "c18"], isActive: true },
+  { id: "v9", slug: "bayramona-plan", name: "Bayramona Plan", description: { ru: "Соберём зал, ведущего и декор под ваш бюджет, если вы ещё не знаете, с чего начать.", uz: "Byudjetingizga mos zal, boshlovchi va dekor yig‘amiz.", en: "We assemble venue, host and décor within your budget if you do not know where to start." }, phone: "+998 71 200 00 20", email: "plan@bayramona.uz", instagram: "bayramona.uz", telegram: "bayramona_plan", city: "Ташкент", rating: 4.8, reviewsCount: 22, coverImage: img.table, categoryIds: ["c28"], isActive: true },
+]);
+
+export const services: Service[] = uzNames<Service[]>([
+  { id: "s1", slug: "royal-rose-banquet", vendorId: "v1", categoryId: "c1", title: { ru: "Банкет Royal Rose", uz: "Royal Rose banketi", en: "Royal Rose banquet" }, description: { ru: "Зал с живым светом, отдельный президиум и кухня на 150–300 гостей. Меню согласовывается заранее.", uz: "150–300 mehmonlik zal, alohida prezidium va oshxona.", en: "Hall with a private head table and kitchen for 150–300 guests." }, price: 180000000, priceNegotiable: true, serviceType: "per_guest", bookingMethod: "both", city: "Ташкент", images: [img.venue, img.venue2, img.decor], rating: 4.9, viewCount: 1840, isActive: true },
+  { id: "s2", slug: "osiyo-grand-hall", vendorId: "v2", categoryId: "c1", title: { ru: "Зал Osiyo Grand", uz: "Osiyo Grand zali", en: "Osiyo Grand hall" }, description: { ru: "Универсальная площадка для свадеб и корпоративов, сцена и парковка.", uz: "To‘y va korporativlar uchun zal, sahna va parking.", en: "Flexible hall with stage and parking." }, price: 95000000, priceNegotiable: true, serviceType: "daily", bookingMethod: "form", city: "Ташкент", images: [img.venue2, img.venue], rating: 4.7, viewCount: 920, isActive: true },
+  { id: "s3", slug: "nilufar-wedding-day", vendorId: "v3", categoryId: "c2", title: { ru: "Съёмка полного дня", uz: "To‘liq kun suratga olish", en: "Full-day coverage" }, description: { ru: "Сборы, никах, банкет. 600+ кадров, онлайн-галерея через 10 дней.", uz: "Tayyorgarlik, nikoh, banket. 600+ kadr.", en: "Getting ready, nikoh and banquet. 600+ photos." }, price: 8500000, priceNegotiable: false, serviceType: "daily", bookingMethod: "form", city: "Ташкент", images: [img.photo, img.photo2], rating: 5, viewCount: 2104, isActive: true },
+  { id: "s4", slug: "sadriddin-film-day", vendorId: "v4", categoryId: "c7", title: { ru: "Свадебный фильм", uz: "To‘y filmi", en: "Wedding film" }, description: { ru: "Оператор и дрон, фильм 8–12 минут и тизер на следующий день.", uz: "Operator va dron, 8–12 daqiqalik film.", en: "Camera and drone, 8–12 minute film plus a next-day teaser." }, price: 12000000, priceNegotiable: false, serviceType: "daily", bookingMethod: "both", city: "Самарканд", images: [img.video, img.photo], videos: ["https://videos.pexels.com/video-files/3209298/3209298-hd_1920_1080_25fps.mp4"], rating: 4.8, viewCount: 640, isActive: true },
+  { id: "s5", slug: "aziz-host-wedding", vendorId: "v5", categoryId: "c8", title: { ru: "Ведение свадьбы", uz: "To‘y olib borish", en: "Wedding hosting" }, description: { ru: "Сценарий под семью, уважение к аксакалам, живой юмор без пошлости.", uz: "Oilaga mos ssenariy, oqsoqollarga hurmat.", en: "A family-aware script, respect for elders, humour without crudeness." }, price: 7000000, priceNegotiable: false, serviceType: "daily", bookingMethod: "both", city: "Ташкент", images: [img.host, img.dj], rating: 4.9, viewCount: 1560, isActive: true },
+  { id: "s6", slug: "guliston-bridal", vendorId: "v6", categoryId: "c24", title: { ru: "Букет и флористика зала", uz: "Buket va zal floristika", en: "Bouquet and hall florals" }, description: { ru: "Букет невесты, бутоньерка, президиум и дорожка.", uz: "Kelin guli, prezidium va yo‘lak.", en: "Bridal bouquet, head table and aisle." }, price: 4500000, priceNegotiable: true, serviceType: "piece", bookingMethod: "form", city: "Ташкент", images: [img.flowers, img.decor], rating: 4.6, viewCount: 430, isActive: true },
+  { id: "s7", slug: "navruz-dj", vendorId: "v7", categoryId: "c15", title: { ru: "DJ и свет", uz: "DJ va yorug‘lik", en: "DJ and lighting" }, description: { ru: "Плейлист национальной и современной музыки, световой рисунок зала.", uz: "Milliy va zamonaviy musiqa, yorug‘lik.", en: "National and contemporary playlist with hall lighting." }, price: 3500000, priceNegotiable: false, serviceType: "hourly", bookingMethod: "form", city: "Ташкент", images: [img.dj, img.dance], rating: 4.7, viewCount: 780, isActive: true },
+  { id: "s8", slug: "laylo-gown", vendorId: "v8", categoryId: "c17", title: { ru: "Платье невесты", uz: "Kelin libosi", en: "Bridal gown" }, description: { ru: "Примерка, подгонка и сопровождение в день события.", uz: "Kiyib ko‘rish va tadbir kuni yordam.", en: "Fitting and day-of styling support." }, price: 15000000, priceNegotiable: true, serviceType: "piece", bookingMethod: "phone", city: "Бухара", images: [img.dress, img.beauty], rating: 4.8, viewCount: 510, isActive: true },
+  { id: "s9", slug: "osiyo-catering", vendorId: "v2", categoryId: "c4", title: { ru: "Кейтеринг на 100 гостей", uz: "100 mehmonlik keytering", en: "Catering for 100 guests" }, description: { ru: "Плов, закуски, чайный стол. Повара и официанты входят в пакет.", uz: "Palov, gazaklar, choy. Oshpaz va ofitsiantlar paketcha.", en: "Palov, starters and tea service. Chefs and waiters included." }, price: 28000000, priceNegotiable: true, serviceType: "per_guest", bookingMethod: "form", city: "Ташкент", images: [img.cake, img.catering, img.table, img.venue2], videos: ["https://videos.pexels.com/video-files/3195394/3195394-hd_1920_1080_25fps.mp4"], rating: 4.5, viewCount: 390, isActive: true },
+  { id: "s10", slug: "guliston-decor", vendorId: "v6", categoryId: "c27", title: { ru: "Декор президиума", uz: "Prezidium dekor", en: "Head-table decor" }, description: { ru: "Ткани, свет, цветы и фотозона в одной композиции.", uz: "Mato, yorug‘lik, gul va fotozona.", en: "Drapery, light, flowers and a photo wall as one composition." }, price: 9000000, priceNegotiable: true, serviceType: "piece", bookingMethod: "form", city: "Ташкент", images: [img.decor, img.flowers], rating: 4.6, viewCount: 610, isActive: true },
+  { id: "s11", slug: "nilufar-love-story", vendorId: "v3", categoryId: "c2", title: { ru: "Love story", uz: "Love story", en: "Love story" }, description: { ru: "Прогулка в городе, 80 кадров, стилизация.", uz: "Shaharda sayr, 80 kadr.", en: "A city walk, 80 images, gentle styling." }, price: 2500000, priceNegotiable: false, serviceType: "hourly", bookingMethod: "form", city: "Ташкент", images: [img.photo2, img.photo], rating: 4.9, viewCount: 1320, isActive: true },
+  { id: "s12", slug: "navruz-dance", vendorId: "v7", categoryId: "c10", title: { ru: "Танцевальный выход", uz: "Raqs chiqishi", en: "Dance performance" }, description: { ru: "Национальный танец на 6–8 минут, костюмы включены.", uz: "6–8 daqiqalik milliy raqs.", en: "6–8 minute national dance, costumes included." }, price: 4000000, priceNegotiable: false, serviceType: "piece", bookingMethod: "phone", city: "Ташкент", images: [img.dance, img.dj], rating: 4.7, viewCount: 288, isActive: true },
+  { id: "s13", slug: "royal-transfer", vendorId: "v1", categoryId: "c11", title: { ru: "Кортеж на 4 авто", uz: "4 ta avto kortej", en: "Four-car cortège" }, description: { ru: "Украшение, водитель, маршрут дом — ЗАГС — зал.", uz: "Bezash, haydovchi, uy — FHDYO — zal.", en: "Styling, driver, home to registry to hall." }, price: 6000000, priceNegotiable: false, serviceType: "daily", bookingMethod: "form", city: "Ташкент", images: [img.car, img.venue], rating: 4.4, viewCount: 205, isActive: true },
+  { id: "s14", slug: "laylo-suit", vendorId: "v8", categoryId: "c18", title: { ru: "Костюм жениха", uz: "Kuyov kostyumi", en: "Groom suit" }, description: { ru: "Ткань на выбор, две примерки, готово за 10 дней.", uz: "Mato tanlash, ikki marta kiyib ko‘rish.", en: "Choice of cloth, two fittings, ready in 10 days." }, price: 5500000, priceNegotiable: true, serviceType: "piece", bookingMethod: "phone", city: "Бухара", images: [img.dress, img.jewelry], rating: 4.8, viewCount: 176, isActive: true },
+  { id: "s15", slug: "aziz-kelin-salom", vendorId: "v5", categoryId: "c8", title: { ru: "Ведение келин салом", uz: "Kelin salom olib borish", en: "Kelin salom hosting" }, description: { ru: "Камерный формат, тёплый тон, работа с обеими семьями.", uz: "Iliq ohang, ikkala oila bilan ishlash.", en: "Intimate tone, working with both families." }, price: 3500000, priceNegotiable: false, serviceType: "daily", bookingMethod: "form", city: "Ташкент", images: [img.host, img.flowers], rating: 4.9, viewCount: 412, isActive: true },
+  { id: "s16", slug: "guliston-print", vendorId: "v6", categoryId: "c32", title: { ru: "Карточки и меню", uz: "Kartochkalar va menyu", en: "Place cards and menus" }, description: { ru: "Комплект полиграфии в тон флористике.", uz: "Floristika bilan mos poligrafiya.", en: "Stationery matched to the florals." }, price: 1800000, priceNegotiable: false, serviceType: "piece", bookingMethod: "form", city: "Ташкент", images: [img.jewelry, img.flowers], rating: 4.5, viewCount: 154, isActive: true },
+  { id: "s17", slug: "podbor-paketa", vendorId: "v9", categoryId: "c28", title: { ru: "Подбор пакета под бюджет", uz: "Byudjetga mos paket", en: "Package within budget" }, description: { ru: "Вы называете дату, город, число гостей и сумму — мы предлагаем зал и команду, не выходя за бюджет.", uz: "Sana, shahar, mehmon va summani ayting — byudjetdan chiqmasdan paket yig‘amiz.", en: "Give us the date, city, guest count and budget — we assemble a package that stays within it." }, price: 0, priceNegotiable: true, serviceType: "custom", bookingMethod: "form", city: "Ташкент", images: [img.table, img.venue2, img.host], rating: 4.8, viewCount: 310, isActive: true },
+]);
+
+export const reviews: Review[] = uzNames<Review[]>([
+  { id: "r1", vendorId: "v3", author: "Мадина и Жахонгир", rating: 5, date: "2026-06-12", text: { ru: "Тихо работали весь день, снимки как мы дышали — без постановки ради постановки.", uz: "Kun bo‘yi sekin ishlashdi, suratlar tabiiy chiqdi.", en: "Quiet all day. The pictures feel like we were simply living the day." } },
+  { id: "r2", vendorId: "v5", author: "Семья Рахимовых", rating: 5, date: "2026-04-02", text: { ru: "Азиз держал зал и не перебил ни одного аксакала. Редкость.", uz: "Aziz zalni ushlab turdi, oqsoqollarni bo‘lmadi.", en: "Aziz held the room and never talked over the elders." } },
+  { id: "r3", vendorId: "v1", author: "Нигора", rating: 5, date: "2026-03-18", text: { ru: "Кухня выдержала 280 гостей. Свет в зале вечером — отдельная история.", uz: "Oshxona 280 mehmonni ko‘tardi.", en: "The kitchen handled 280 guests. Evening light in the hall was its own gift." } },
+  { id: "r4", vendorId: "v6", author: "Dilnoza", rating: 4, date: "2026-05-21", text: { ru: "Букет держался до конца банкета, арка не осыпалась.", uz: "Buket banket oxirigacha turdi.", en: "The bouquet lasted the whole banquet." } },
+  { id: "r5", vendorId: "v1", author: "Малика и Ойбек", rating: 5, date: "2026-07-04", text: { ru: "Парковка рядом, гардероб не задохнулся. Координатор зала был на связи весь вечер.", uz: "Parking yaqin, garderob ishladi.", en: "Parking next door, cloakroom kept up. The hall coordinator stayed reachable all evening." } },
+  { id: "r6", vendorId: "v2", author: "Наргиза", rating: 5, date: "2026-05-30", text: { ru: "Сцена и парковка решили выбор. Для корпоратива и свадьбы зал одинаково собран.", uz: "Sahna va parking tanlovni hal qildi.", en: "Stage and parking decided it. The hall felt equally held for a wedding and a corporate evening." } },
+  { id: "r7", vendorId: "v7", author: "Алишер", rating: 5, date: "2026-06-21", text: { ru: "Плейлист не свалился в один ритм. Свет жил вместе с танцами.", uz: "Pleylist bir xil ritmga tushmadi.", en: "The playlist never collapsed into one tempo. The light moved with the dancing." } },
+  { id: "r8", vendorId: "v4", author: "Комил и Мадина", rating: 5, date: "2026-04-18", text: { ru: "Тизер на следующий день, фильм без лишней патетики. Дрон не мешал гостям.", uz: "Ertasi teaser, film ortiqcha pafossiz.", en: "A teaser the next day, a film without extra pathos. The drone stayed out of the guests’ way." } },
+  { id: "r9", vendorId: "v5", author: "Бехруз и Дильноза", rating: 5, date: "2026-08-02", text: { ru: "Сценарий под обе семьи, юмор без пошлости. Бабушки остались довольны.", uz: "Ikkala oilaga mos ssenariy.", en: "A script for both families, humour without vulgarity. The grandmothers were pleased." } },
+  { id: "r10", vendorId: "v3", author: "Камила", rating: 5, date: "2026-07-19", text: { ru: "Сборы сняли без суеты, банкет — без вспышки в глаза аксакалам.", uz: "Tayyorgarlik shoshilmasdan olindi.", en: "Getting ready was unhurried. No flash in the elders’ eyes at the banquet." } },
+]);
+
+export const demoInvitations: Invitation[] = uzNames<Invitation[]>([
+  {
+    id: "inv1",
+    slug: "zarina-timur",
+    title: "Зарина и Тимур",
+    eventType: "wedding",
+    brideName: "Зарина",
+    groomName: "Тимур",
+    date: "2027-10-18T16:00:00",
+    locationName: "Royal Rose Hall",
+    address: "ул. Амира Темура, 12",
+    city: "Ташкент",
+    mapUrl: "https://maps.google.com/?q=Royal+Rose+Hall+Tashkent",
+    template: "botanica",
+    message: "Будем рады разделить с вами этот день — тихо, светло и в кругу близких.",
+    dressCode: "Elegant evening",
+    musicUrl: "/music/nocturne.m4a",
+    schedule: [
+      { time: "16:00", title: "Сбор гостей", description: "Фойе" },
+      { time: "17:00", title: "Церемония" },
+      { time: "18:30", title: "Банкет" },
+    ],
+    rsvpEnabled: true,
+    countdownEnabled: true,
+    isPublished: true,
+  },
+  {
+    id: "inv-nikoh",
+    slug: "nikoh-zarina",
+    title: "Зарина и Тимур",
+    eventType: "wedding",
+    brideName: "Зарина",
+    groomName: "Тимур",
+    date: "2027-06-06T18:00:00",
+    locationName: "Chinor Garden",
+    address: "ул. Миробод, 1",
+    city: "Ташкент",
+    mapUrl: "",
+    template: "nikoh",
+    message: "",
+    dressCode: "",
+    musicUrl: "/music/nocturne.m4a",
+    coverImage: "https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1400&q=80",
+    schedule: [
+      { time: "18:00", title: "Сбор гостей" },
+      { time: "19:00", title: "Никах" },
+    ],
+    rsvpEnabled: true,
+    countdownEnabled: true,
+    isPublished: true,
+  },
+]);

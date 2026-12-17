@@ -1,0 +1,51 @@
+@import "../../new/src/app/globals.css";
+@import "../../new/src/app/[locale]/vendor/crm.css";
+@source "../../new/src";
+
+/* What only the app needs: fonts from the app itself, room for the status bar, no browser habits. */
+:root {
+  --font-manrope: "Manrope Variable";
+  --font-playfair: "Playfair Display Variable";
+  --app-top: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --app-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+}
+
+html {
+  background: #f7f1ea;
+  overscroll-behavior-y: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html.app-dark,
+html.app-dark body {
+  background: #141110;
+}
+
+body {
+  -webkit-touch-callout: none;
+}
+
+.app-page {
+  padding-top: var(--app-top);
+  padding-bottom: var(--app-bottom);
+}
+
+.crm-ui > header {
+  padding-top: var(--app-top);
+}
+
+/* The order card opens over the whole screen, under the status bar too. */
+.crm-ui .fixed.inset-0.z-\[70\] > * {
+  padding-top: var(--app-top);
+}
+
+.app-offline {
+  bottom: calc(5rem + var(--app-bottom));
+}
+
+button,
+nav,
+header {
+  -webkit-user-select: none;
+  user-select: none;
+}
